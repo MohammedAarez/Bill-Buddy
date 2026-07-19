@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BillBuddy — Split bills with friends easily. Track group expenses, calculate who owes whom, and settle up with minimum transactions. Free and works offline.">
+  <meta property="og:title" content="BillBuddy — Smart Bill Splitting">
+  <meta property="og:description" content="Split bills with friends effortlessly. Track expenses, settle debts, and never argue about money again.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#10b981">
+  <title>BillBuddy — Smart Bill Splitting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== SIDEBAR ===== -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">💸</span>
+          <span class="logo-text">BillBuddy</span>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <button class="nav-item active" data-screen="dashboard" id="nav-dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-screen="activity" id="nav-activity">
+          <span class="nav-icon">🕐</span>
+          <span class="nav-label">Activity</span>
+        </button>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-branding">
+          <span class="version">v1.0.0</span>
+          <span class="made-with">Made with ❤️</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== SIDEBAR OVERLAY (mobile) ===== -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ===== MOBILE HEADER ===== -->
+    <header class="mobile-header" id="mobile-header">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <span class="mobile-logo">💸 BillBuddy</span>
+      <div class="mobile-header-spacer"></div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="main-content">
+
+      <!-- ===== WELCOME SCREEN ===== -->
+      <section id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+          <div class="welcome-hero">
+            <div class="welcome-icon-wrap">
+              <span class="welcome-icon">💸</span>
+              <div class="welcome-glow"></div>
+            </div>
+            <h1 class="welcome-title">Welcome to <span class="gradient-text">BillBuddy</span></h1>
+            <p class="welcome-subtitle">Split bills with friends effortlessly. Track expenses, settle debts, and never argue about money again.</p>
+            <button class="btn btn-primary btn-lg welcome-cta" id="create-first-group">
+              <span>Create Your First Group</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+          <div class="welcome-features">
+            <div class="feature-card" style="--delay: 0.1s">
+              <span class="feature-icon">⚡</span>
+              <h3>Smart Splitting</h3>
+              <p>Equal, unequal, or percentage-based splits</p>
+            </div>
+            <div class="feature-card" style="--delay: 0.2s">
+              <span class="feature-icon">🧮</span>
+              <h3>Min Transactions</h3>
+              <p>Our algorithm minimizes payments needed</p>
+            </div>
+            <div class="feature-card" style="--delay: 0.3s">
+              <span class="feature-icon">📊</span>
+              <h3>Visual Analytics</h3>
+              <p>Beautiful charts to track your spending</p>
+            </div>
+            <div class="feature-card" style="--delay: 0.4s">
+              <span class="feature-icon">💾</span>
+              <h3>Works Offline</h3>
+              <p>All data saved locally in your browser</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== DASHBOARD SCREEN ===== -->
+      <section id="dashboard-screen" class="screen">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title">Dashboard</h1>
+            <p class="screen-subtitle">Your expense overview at a glance</p>
+          </div>
+          <button class="btn btn-primary" id="add-group-btn">
+            <span class="btn-plus">+</span>
+            <span>New Group</span>
+          </button>
+        </div>
+
+        <div class="stats-row" id="stats-row">
+          <div class="stat-card stat-total">
+            <span class="stat-icon">💰</span>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-total-spent">₹0</span>
+              <span class="stat-label">Total Spent</span>
+            </div>
+          </div>
+          <div class="stat-card stat-owe">
+            <span class="stat-icon">📤</span>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-you-owe">₹0</span>
+              <span class="stat-label">You Owe</span>
+            </div>
+          </div>
+          <div class="stat-card stat-owed">
+            <span class="stat-icon">📥</span>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-owed-to-you">₹0</span>
+              <span class="stat-label">Owed to You</span>
+            </div>
+          </div>
+          <div class="stat-card stat-groups-count">
+            <span class="stat-icon">👥</span>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-group-count">0</span>
+              <span class="stat-label">Active Groups</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Your Groups</h2>
+        </div>
+        <div class="groups-grid" id="groups-grid">
+          <!-- Group cards rendered dynamically by JS -->
+        </div>
+        <div class="empty-state" id="no-groups" style="display:none;">
+          <span class="empty-icon">👥</span>
+          <h3>No groups yet</h3>
+          <p>Create your first group to start splitting bills!</p>
+        </div>
+      </section>
+
+      <!-- ===== GROUP DETAIL SCREEN ===== -->
+      <section id="group-screen" class="screen">
+        <div class="screen-header">
+          <div class="screen-header-left">
+            <button class="btn-back" id="back-to-dashboard" aria-label="Back to dashboard">
+              <span>←</span>
+            </button>
+            <div>
+              <h1 class="screen-title" id="group-title">
+                <span id="group-emoji">🍕</span>
+                <span id="group-name-display">Group Name</span>
+              </h1>
+              <p class="screen-subtitle" id="group-member-count">0 members · ₹0 total</p>
+            </div>
+          </div>
+          <div class="screen-header-actions">
+            <button class="btn btn-secondary" id="add-member-btn">
+              <span class="btn-plus">+</span> Member
+            </button>
+            <button class="btn btn-primary" id="add-expense-btn">
+              <span class="btn-plus">+</span> Expense
+            </button>
+            <button class="btn btn-danger btn-icon" id="delete-group-btn" title="Delete Group">
+              🗑️
+            </button>
+          </div>
+        </div>
+
+        <!-- Group Tabs -->
+        <div class="group-tabs">
+          <button class="tab-btn active" data-tab="expenses" id="tab-expenses">
+            <span class="tab-icon">📝</span> Expenses
+          </button>
+          <button class="tab-btn" data-tab="balances" id="tab-balances">
+            <span class="tab-icon">⚖️</span> Balances
+          </button>
+          <button class="tab-btn" data-tab="settle" id="tab-settle">
+            <span class="tab-icon">🤝</span> Settle Up
+          </button>
+        </div>
+
+        <!-- Expenses Tab -->
+        <div class="tab-content active" id="expenses-tab">
+          <div class="expense-list" id="expense-list">
+            <!-- Expense items rendered by JS -->
+          </div>
+          <div class="empty-state" id="no-expenses">
+            <span class="empty-icon">📝</span>
+            <h3>No expenses yet</h3>
+            <p>Add your first expense to start tracking!</p>
+          </div>
+        </div>
+
+        <!-- Balances Tab -->
+        <div class="tab-content" id="balances-tab">
+          <div class="balances-grid">
+            <div class="balance-section">
+              <h3 class="balance-section-title">Member Balances</h3>
+              <div class="balance-list" id="balance-list">
+                <!-- Balance items rendered by JS -->
+              </div>
+            </div>
+            <div class="charts-container">
+              <div class="chart-card">
+                <h3 class="chart-title">Spending by Category</h3>
+                <div class="chart-wrap">
+                  <canvas id="category-chart" width="260" height="260"></canvas>
+                </div>
+                <div class="chart-legend" id="category-legend"></div>
+              </div>
+              <div class="chart-card">
+                <h3 class="chart-title">Spending by Member</h3>
+                <div class="chart-wrap">
+                  <canvas id="member-chart" width="300" height="200"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settlement Tab -->
+        <div class="tab-content" id="settle-tab">
+          <div class="settlement-header">
+            <p class="settlement-desc">Minimum transactions needed to settle all debts:</p>
+          </div>
+          <div class="settlement-list" id="settlement-list">
+            <!-- Settlement items rendered by JS -->
+          </div>
+          <div class="all-settled" id="all-settled" style="display:none;">
+            <span class="settled-icon">🎉</span>
+            <h2>All Settled Up!</h2>
+            <p>No pending payments in this group. High five! 🙌</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ACTIVITY SCREEN ===== -->
+      <section id="activity-screen" class="screen">
+        <div class="screen-header">
+          <div>
+            <h1 class="screen-title">Recent Activity</h1>
+            <p class="screen-subtitle">All expenses across your groups</p>
+          </div>
+        </div>
+        <div class="activity-list" id="activity-list">
+          <!-- Activity items rendered by JS -->
+        </div>
+        <div class="empty-state" id="no-activity" style="display:none;">
+          <span class="empty-icon">🕐</span>
+          <h3>No activity yet</h3>
+          <p>Start adding expenses to see them here!</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== ADD GROUP MODAL ===== -->
+    <div class="modal-overlay" id="add-group-modal">
+      <div class="modal" role="dialog" aria-labelledby="modal-create-group-title">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-create-group-title">Create New Group</h2>
+          <button class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="group-name-input">Group Name</label>
+            <input type="text" class="form-input" id="group-name-input" placeholder="e.g., Goa Trip 2026" maxlength="40" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Choose an Emoji</label>
+            <div class="emoji-grid" id="emoji-grid">
+              <button class="emoji-btn selected" data-emoji="🍕" type="button">🍕</button>
+              <button class="emoji-btn" data-emoji="🏖️" type="button">🏖️</button>
+              <button class="emoji-btn" data-emoji="🏠" type="button">🏠</button>
+              <button class="emoji-btn" data-emoji="🎉" type="button">🎉</button>
+              <button class="emoji-btn" data-emoji="💼" type="button">💼</button>
+              <button class="emoji-btn" data-emoji="✈️" type="button">✈️</button>
+              <button class="emoji-btn" data-emoji="🎓" type="button">🎓</button>
+              <button class="emoji-btn" data-emoji="🏋️" type="button">🏋️</button>
+              <button class="emoji-btn" data-emoji="🎮" type="button">🎮</button>
+              <button class="emoji-btn" data-emoji="☕" type="button">☕</button>
+              <button class="emoji-btn" data-emoji="🎵" type="button">🎵</button>
+              <button class="emoji-btn" data-emoji="🏕️" type="button">🏕️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="your-name-input">Your Name (first member)</label>
+            <input type="text" class="form-input" id="your-name-input" placeholder="e.g., Rahul" maxlength="25" autocomplete="off">
+          </div>
+          <button class="btn btn-primary btn-full" id="create-group-submit" type="button">
+            Create Group →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ADD MEMBER MODAL ===== -->
+    <div class="modal-overlay" id="add-member-modal">
+      <div class="modal" role="dialog" aria-labelledby="modal-add-member-title">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-add-member-title">Add Member</h2>
+          <button class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="member-name-input">Member Name</label>
+            <input type="text" class="form-input" id="member-name-input" placeholder="e.g., Priya" maxlength="25" autocomplete="off">
+          </div>
+          <button class="btn btn-primary btn-full" id="add-member-submit" type="button">
+            Add Member →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ADD EXPENSE MODAL ===== -->
+    <div class="modal-overlay" id="add-expense-modal">
+      <div class="modal modal-lg" role="dialog" aria-labelledby="modal-add-expense-title">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-add-expense-title">Add Expense</h2>
+          <button class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label class="form-label" for="expense-desc-input">Description</label>
+              <input type="text" class="form-input" id="expense-desc-input" placeholder="e.g., Dinner at Beach Shack" maxlength="60" autocomplete="off">
+            </div>
+            <div class="form-group flex-1">
+              <label class="form-label" for="expense-amount-input">Amount (₹)</label>
+              <input type="number" class="form-input" id="expense-amount-input" placeholder="0" min="1" step="1">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label class="form-label" for="expense-paidby-select">Paid by</label>
+              <select class="form-select" id="expense-paidby-select">
+                <!-- Options populated by JS -->
+              </select>
+            </div>
+            <div class="form-group flex-1">
+              <label class="form-label" for="expense-category-select">Category</label>
+              <select class="form-select" id="expense-category-select">
+                <option value="food">🍕 Food</option>
+                <option value="transport">🚕 Transport</option>
+                <option value="accommodation">🏨 Accommodation</option>
+                <option value="shopping">🛍️ Shopping</option>
+                <option value="entertainment">🎬 Entertainment</option>
+                <option value="health">💊 Health</option>
+                <option value="utilities">📱 Utilities</option>
+                <option value="other">🎯 Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Split Type</label>
+            <div class="split-type-toggle" id="split-type-toggle">
+              <button class="split-type-btn active" data-split="equal" type="button">Equal</button>
+              <button class="split-type-btn" data-split="unequal" type="button">Unequal</button>
+              <button class="split-type-btn" data-split="percentage" type="button">Percentage</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Split Among</label>
+            <div class="split-members-list" id="split-members-list">
+              <!-- Member split rows populated by JS -->
+            </div>
+            <p class="split-hint" id="split-hint">Select members to split with</p>
+          </div>
+          <button class="btn btn-primary btn-full" id="add-expense-submit" type="button">
+            Add Expense →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CONFIRM MODAL ===== -->
+    <div class="modal-overlay" id="confirm-modal">
+      <div class="modal modal-sm" role="alertdialog" aria-labelledby="confirm-modal-title">
+        <div class="modal-header">
+          <h2 class="modal-title" id="confirm-modal-title">Are you sure?</h2>
+          <button class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-modal-message">This action cannot be undone.</p>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" data-close-modal>Cancel</button>
+            <button class="btn btn-danger" id="confirm-modal-yes">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ===== CONFETTI CANVAS ===== -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
